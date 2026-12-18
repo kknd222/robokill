@@ -7,7 +7,17 @@ html,body{margin:0;background:black;height:100%;overflow:hidden}
 body{display:grid;place-items:center;color:#fac049;font:16px system-ui}
 main{position:relative;width:max(1px,min(100vw,133.333333vh));aspect-ratio:4/3}
 canvas{width:100%;height:100%;display:block;touch-action:none;user-select:none}
-input{position:absolute;top:44%;left:30%;width:40%;height:9%;font:4vh Title,sans-serif;color:#ffb000;background:#0004;border:none;outline:0;text-align:center;caret-color:#ffe489}
+#pilotName{
+ position:absolute;z-index:1;top:44%;left:30%;width:40%;height:9%;min-height:28px;
+ box-sizing:border-box;padding:0 6px;border:2px solid #d29c4a;border-radius:6px;
+ background:#100e20;color:#ffe6a0;caret-color:white;text-align:center;
+ font:600 18px system-ui,sans-serif;font-size:clamp(16px,min(3.4vw,4vh),32px);
+ user-select:text;-webkit-user-select:text;touch-action:manipulation
+}
+#pilotName[hidden]{display:none}
+#pilotName:not([hidden]){display:block}
+#pilotName::placeholder{color:#d9c5a4;opacity:1}
+#pilotName:focus{outline:2px solid #ffe28a;outline-offset:2px}
 #missionLoad{position:absolute;inset:0;background:#040912dc;color:#ffbc45;font-size:clamp(16px,3vh,26px)}
 #missionLoad:not([hidden]){display:grid;place-items:center}
 #status{position:absolute;top:50%;transform:translateY(-50%);width:100%;text-align:center}
@@ -16,7 +26,7 @@ input{position:absolute;top:44%;left:30%;width:40%;height:9%;font:4vh Title,sans
 
 body{height:100dvh;overscroll-behavior:none;touch-action:none}
 main{width:min(100vw,133.333333dvh)}
-input{font-size:clamp(16px,4dvh,32px)}
+
 #touch{
  --size:clamp(92px,min(33vw,32vh),152px);
  --left:max(12px,env(safe-area-inset-left));
@@ -71,7 +81,7 @@ input{font-size:clamp(16px,4dvh,32px)}
  #pauseKey{top:5px}
 }
 </style>
-<main><canvas width="800" height="600" aria-label="机械杀手"></canvas><input hidden maxlength="16" autocomplete="off" aria-label="驾驶员姓名" spellcheck="false"><div id="status">
+<main><canvas width="800" height="600" aria-label="机械杀手"></canvas><input id="pilotName" type="text" hidden placeholder="点击输入姓名" enterkeyhint="done" maxlength="16" autocomplete="off" aria-label="驾驶员姓名" spellcheck="false"><div id="status">
   <div id="stageLabel">正在接收游戏资源…</div>
   <progress id="progressBar" aria-label="加载进度"></progress>
   <div id="recovery" hidden>
@@ -156,4 +166,4 @@ if (media.cdn && window.location?.origin === 'https://kknd222.github.io') {
 }
 </script>
 <script src="media/data-73ac34b40a0f025fab23.js" onerror="startup.fail(new Error('游戏脚本加载失败'))"></script>
-<script src="media/engine-f00f73ce8783ee8ae6f4.js" onerror="startup.fail(new Error('游戏脚本加载失败'))"></script></html>
+<script src="media/engine-44d83fb5fcb3c84af6f5.js" onerror="startup.fail(new Error('游戏脚本加载失败'))"></script></html>
